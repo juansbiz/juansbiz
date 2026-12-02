@@ -1,29 +1,15 @@
 # Contributing to projects maintained by Juan and HIFICOPY
 
-Thank you for contributing. This policy explains where development happens and how to propose a change without losing work.
+Thank you for contributing. This policy explains where development happens and how to propose a change cleanly.
 
-## One canonical forge
+## Canonical home
 
-The canonical source for projects maintained by Juan and HIFICOPY is:
+Active public repositories maintained by Juan and HIFICOPY are developed directly on **GitHub**:
 
-**https://git.antieq.com**
+- https://github.com/juansbiz
+- https://github.com/hificopy
 
-GitHub repositories bearing the same names are public mirrors used for discovery, release visibility, and community discussion. Do not open code contributions on GitHub. GitHub pull requests and issues may be disabled, and commits made only on a GitHub mirror can be overwritten by the next Forgejo synchronization.
-
-If a project maintained by somebody else is canonical on GitHub, GitLab, Codeberg, or another forge, contribute there instead. This policy applies only to projects maintained by Juan or HIFICOPY.
-
-## What requires an account
-
-You can browse, clone, and download public repositories without an account.
-
-Create an account on `git.antieq.com` when you want to:
-
-- open or comment on an issue;
-- fork a repository;
-- submit or review a pull request;
-- participate in project planning.
-
-Contributor accounts may fork maintained repositories but cannot create unrelated repositories or organizations on this instance.
+Open issues, forks, and pull requests directly on GitHub against each repository's default branch.
 
 ## Before changing code
 
@@ -34,26 +20,20 @@ Contributor accounts may fork maintained repositories but cannot create unrelate
 
 ## Contribution workflow
 
-1. Fork the canonical repository on Forgejo.
-2. Clone your fork.
-3. Add the canonical repository as `upstream`.
-4. Create a focused branch.
-5. Make the smallest complete change.
-6. Run the repository's documented checks.
-7. Push to your fork and open a Forgejo pull request.
-
-Example:
+1. Fork the repository on GitHub.
+2. Clone your fork and add the canonical repository as `upstream`.
+3. Create a focused branch from the default branch.
+4. Make the smallest complete change and run the repository's documented checks.
+5. Push to your fork and open a pull request on GitHub.
 
 ```bash
-git clone https://git.antieq.com/YOUR_USERNAME/PROJECT.git
+git clone https://github.com/YOUR_USERNAME/PROJECT.git
 cd PROJECT
-git remote add upstream https://git.antieq.com/OWNER/PROJECT.git
+git remote add upstream https://github.com/OWNER/PROJECT.git
 git switch -c fix/short-description
 # make and verify the change
 git push -u origin fix/short-description
 ```
-
-Open the pull request against the canonical repository's default branch.
 
 ## Pull-request expectations
 
