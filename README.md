@@ -1,49 +1,31 @@
 # Hey, I'm Juan.
 
-Founder of [ROASEQ](https://git.antieq.com/hificopy/roaseq) and builder of open ecommerce infrastructure.
+Founder of **[Axolop](https://axolop.com)** — building the first self-hostable ecommerce suite designed for operators and agentic harnesses.
 
-I am working toward a simple mission: make ecommerce software more open, self-hostable, inspectable, and owned by the brands using it.
+My mission is straightforward: make ecommerce and creator infrastructure open, inspectable, self-hostable, and owned by the brands and builders using it.
 
-## Canonical source
+## Where I Build
 
-My projects are developed and maintained on Forgejo:
+GitHub is the canonical home for my active repositories and open-source contributions.
 
-**[git.antieq.com](https://git.antieq.com)**
+## Organizations & Products
 
-GitHub is a public mirror and portfolio for my work. For projects I maintain, please open issues and pull requests on Forgejo. I use GitHub directly when contributing to other projects whose canonical home is GitHub.
+- **[HIFICOPY](https://github.com/hificopy)** ([hificopy.com](https://hificopy.com)) — software-first investing and infrastructure platform for ecommerce operators, home to **[Axolop](https://axolop.com)** and **[Yally](https://yally.tv)**.
+- **[KOLTRI LLC](https://github.com/KOLTRI-LLC)** — consumer products and commerce brands, including **[Navena](https://navena.co)**.
+- **[MEDIALURE LLC](https://github.com/MEDIALURE-LLC)** — creator media tools and interactive experiences.
 
-## Projects
+## How I Work
 
-### For ecommerce brands
-
-Ecommerce projects are maintained by **[HIFICOPY](https://git.antieq.com/hificopy)**.
-
-- **[ROASEQ](https://git.antieq.com/hificopy/roaseq)** — open-source attribution infrastructure for ecommerce operators who want to own and audit their data.
-- **[ROASEQ FOSS Framework](https://git.antieq.com/hificopy/roaseq-foss-framework)** — an MIT-licensed SDK for attribution plugins that emit C-TRACK events into ROASEQ.
-
-### For developers
-
-- **Open-source contributions** — fixes, documentation, tests, and tooling contributed to the projects I use.
-- **Developer tooling** — local-first tools for making agent-assisted software work reviewable and reproducible. New projects will be listed here once they are usable.
-
-### Environment and workflow
-
-- **Dotfiles** — a sanitized, portable reference for my development environment. Private hosts, credentials, and machine-specific values are excluded from public releases.
-- **Neovim and Pi workflows** — editor configuration, reusable skills, and integrations for transparent agentic development.
-
-## How I work
-
-I use agents during development, but I do not outsource responsibility. I read the diff, review the evidence, run the relevant checks, and take responsibility for what gets merged.
+I use agentic harnesses heavily during development, but I never outsource responsibility. I review diffs, verify evidence, run the checks, and take ownership of everything that ships.
 
 ## Contributing
 
-Read the **[contribution policy](CONTRIBUTING.md)** before opening an issue or pull request.
+Read my **[contribution policy](CONTRIBUTING.md)** before opening an issue or pull request on any public repository I maintain:
 
-- Browse and clone public projects without an account.
-- Create a Forgejo account to open issues, fork a project, or submit a pull request.
-- Contribute to my projects on Forgejo, not their GitHub mirrors.
-- Report security vulnerabilities privately using the instructions in each repository's `SECURITY.md`.
+- Open issues and pull requests directly on GitHub.
+- Keep pull requests small, tested, and free of secrets or private environment values.
+- Report security vulnerabilities privately using each repository's `SECURITY.md`.
 
 ## Links
 
-[Forgejo](https://git.antieq.com/juansbiz) · [HIFICOPY](https://git.antieq.com/hificopy) · [ROASEQ](https://git.antieq.com/hificopy/roaseq) · [LinkedIn](https://linkedin.com/in/juansbiz) · [X](https://x.com/juansbiz)
+[Axolop](https://axolop.com) · [HIFICOPY](https://hificopy.com) · [Yally](https://yally.tv) · [LinkedIn](https://linkedin.com/in/juansbiz) · [X](https://x.com/juansbiz)
