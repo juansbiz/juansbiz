@@ -8,12 +8,6 @@ My mission is straightforward: make ecommerce and creator infrastructure open, i
 
 GitHub is the canonical home for my active repositories and open-source contributions.
 
-## Organizations & Products
-
-- **[HIFICOPY](https://github.com/hificopy)** ([hificopy.com](https://hificopy.com)) — software-first investing and infrastructure platform for ecommerce operators, home to **[Axolop](https://axolop.com)** and **[Yally](https://yally.tv)**.
-- **[KOLTRI LLC](https://github.com/KOLTRI-LLC)** — consumer products and commerce brands, including **[Navena](https://navena.co)**.
-- **[MEDIALURE LLC](https://github.com/MEDIALURE-LLC)** — creator media tools and interactive experiences.
-
 ## How I Work
 
 I use agentic harnesses heavily during development, but I never outsource responsibility. I review diffs, verify evidence, run the checks, and take ownership of everything that ships.
@@ -28,4 +22,4 @@ Read my **[contribution policy](CONTRIBUTING.md)** before opening an issue or pu
 
 ## Links
 
-[Axolop](https://axolop.com) · [HIFICOPY](https://hificopy.com) · [Yally](https://yally.tv) · [LinkedIn](https://linkedin.com/in/juansbiz) · [X](https://x.com/juansbiz)
+[Axolop](https://axolop.com) · [LinkedIn](https://linkedin.com/in/juansbiz) · [X](https://x.com/juansbiz)
