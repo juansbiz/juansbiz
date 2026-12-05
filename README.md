@@ -23,3 +23,5 @@ Read my **[contribution policy](CONTRIBUTING.md)** before opening an issue or pu
 ## Links
 
 [Axolop](https://axolop.com) · [LinkedIn](https://linkedin.com/in/juansbiz) · [X](https://x.com/juansbiz)
+
+Axolop is a DBA of HIFICOPY LLC.

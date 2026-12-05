@@ -1,13 +1,12 @@
-# Contributing to projects maintained by Juan and HIFICOPY
+# Contributing to Axolop
 
 Thank you for contributing. This policy explains where development happens and how to propose a change cleanly.
 
 ## Canonical home
 
-Active public repositories maintained by Juan and HIFICOPY are developed directly on **GitHub**:
+Active public repositories for Axolop are developed directly on **GitHub**:
 
 - https://github.com/juansbiz
-- https://github.com/hificopy
 
 Open issues, forks, and pull requests directly on GitHub against each repository's default branch.
 
@@ -79,3 +78,5 @@ Participation is governed by each repository's `CODE_OF_CONDUCT.md`.
 ## Licensing
 
 By submitting a contribution, you agree that it may be distributed under the repository's existing license. Review the license before contributing.
+
+Axolop is a DBA of HIFICOPY LLC.
