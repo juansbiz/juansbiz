@@ -7,7 +7,7 @@
 <a href="https://x.com/juansbiz">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-x-dark.svg">
-  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-x-light.svg" alt="X" width="46" height="32" align="left">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-x-light.svg" alt="X" width="47" height="32" align="left">
 </picture>
 </a>
 <a href="https://linkedin.com/in/juansbiz">

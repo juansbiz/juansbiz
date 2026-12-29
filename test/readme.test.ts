@@ -73,5 +73,5 @@ test('letters are kerned, wrapped and known', () => {
   const style = { size: 100 };
   assert.ok(measure('Ta', style) < measure('T', style) + measure('a', style));
   assert.deepEqual(wrap('one two three', measure('one two', style), style), ['one two', 'three']);
-  assert.throws(() => outline('é', 0, 0, style), /isn't in geist\.json/);
+  assert.throws(() => outline('é', 0, 0, style), /isn't in inter\.json/);
 });

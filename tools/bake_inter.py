@@ -1,7 +1,7 @@
-"""Bakes the Geist outlines the README needs into src/geist.json.
+"""Bakes the Inter outlines the README needs into src/inter.json.
 
 An SVG inside an <img> can't load a web font, so text is drawn as paths. Run this only to
-change weights or characters: python3 tools/bake_geist.py "Geist[wght].ttf"
+change weights or characters: python3 tools/bake_inter.py Inter.ttf
 """
 import json, string, sys
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -10,7 +10,8 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 CHARS = string.ascii_letters + string.digits + " .,:;'-/&?!()"
-WEIGHTS = (400, 500)
+# Weight and optical size: 400 is the sentence at 20 px, 500 the links at 14 px.
+WEIGHTS = {400: 20, 500: 14}
 
 
 def kerning(font, names):
@@ -38,8 +39,8 @@ def kerning(font, names):
 
 
 out = {}
-for weight in WEIGHTS:
-    font = instantiateVariableFont(TTFont(sys.argv[1]), {"wght": weight})
+for weight, size in WEIGHTS.items():
+    font = instantiateVariableFont(TTFont(sys.argv[1]), {"wght": weight, "opsz": size})
     glyphs, cmap, scale = font.getGlyphSet(), font.getBestCmap(), 1000 / font["head"].unitsPerEm
     chars = {}
     for char in CHARS:
@@ -50,6 +51,6 @@ for weight in WEIGHTS:
     names = {cmap[ord(c)]: c for c in CHARS}
     out[weight] = {"glyphs": chars, "kerning": {k: round(v * scale) for k, v in kerning(font, names).items()}}
 
-with open("src/geist.json", "w") as file:
+with open("src/inter.json", "w") as file:
     json.dump(out, file, separators=(",", ":"), sort_keys=True)
     file.write("\n")

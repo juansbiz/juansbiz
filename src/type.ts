@@ -1,9 +1,9 @@
-import geist from './geist.json' with { type: 'json' };
+import inter from './inter.json' with { type: 'json' };
 
 type Weight = 400 | 500;
 type Face = { glyphs: Record<string, [advance: number, outline: string]>; kerning: Record<string, number> };
 
-const faces = geist as unknown as Record<Weight, Face>;
+const faces = inter as unknown as Record<Weight, Face>;
 
 export interface TextStyle {
   size: number;
@@ -19,7 +19,7 @@ function advances(text: string, { size, weight = 400, tracking = 0 }: TextStyle)
   let x = 0;
   for (const [i, char] of [...text].entries()) {
     const glyph = glyphs[char];
-    if (!glyph) throw new Error(`"${char}" isn't in geist.json. Add it in tools/bake_geist.py.`);
+    if (!glyph) throw new Error(`"${char}" isn't in inter.json. Add it in tools/bake_inter.py.`);
     if (i > 0) x += ((kerning[text[i - 1] + char] ?? 0) / 1000 + tracking) * size;
     starts.push(x);
     x += (glyph[0] / 1000) * size;

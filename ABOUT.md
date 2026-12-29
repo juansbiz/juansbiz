@@ -20,7 +20,7 @@ One dot is one day of the last year, and a bigger dot is a day with more contrib
 
 - **Layout:** the pictures are as wide as the column and rearrange themselves with media queries.
 - **Dark and light:** the `<picture>` elements in the README choose the file. If your system asks for less motion, the pictures stand still.
-- **Type:** [Geist](https://github.com/vercel/geist-font) (OFL), baked into outlines with its kerning by [`tools/bake_geist.py`](tools/bake_geist.py).
+- **Type:** [Inter](https://github.com/rsms/inter) (OFL), baked into outlines with its kerning by [`tools/bake_inter.py`](tools/bake_inter.py).
 - **Dependencies:** no npm packages at runtime. Node runs the TypeScript as it is; TypeScript itself is only there to check the types.
 
 ```bash

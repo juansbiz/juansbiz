@@ -24,7 +24,7 @@ const svg = (width: string | number, height: number, style: string, body: string
 const ARROW = ['.####', '...##', '..#.#', '.#..#', '#....'];
 
 const STEP = 2.4;
-const LINK: TextStyle = { size: 14, weight: 500 };
+const LINK: TextStyle = { size: 14, weight: 500, tracking: -0.012 };
 
 const arrowAt = (label: string) => Math.ceil(measure(label, LINK)) + 5;
 
@@ -115,8 +115,8 @@ function sentence(theme: Theme, lead: string, rest: string, width: number, style
 
 export function hero(theme: Theme, lead: string, rest: string) {
   const dots: Dither = { id: 'dots', pitch: 6, tones: theme.liquid, spread: 0.4, gain: 12 };
-  const large: TextStyle = { size: 20, tracking: -0.012 };
-  const small: TextStyle = { size: 17, tracking: -0.01 };
+  const large: TextStyle = { size: 20, tracking: -0.022 };
+  const small: TextStyle = { size: 17, tracking: -0.018 };
   const style = `
     .flow{animation:flow 16s linear infinite}
     @keyframes flow{to{transform:translate(-380px,-120px)}}
