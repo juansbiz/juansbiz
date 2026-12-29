@@ -1,27 +1,49 @@
-# Hey, I'm Juan.
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/top-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/top-light-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/top-dark.svg">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/top-light.svg" alt="Menu" width="100%" height="20" align="left">
+</picture>
+<a href="https://axolop.com">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-axolop-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-axolop-light-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-axolop-dark.svg">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-axolop-light.svg" alt="Axolop" width="100" height="20" align="left">
+</picture>
+</a>
+<img src="data:null;," width="100%" height="0" align="left" alt="">
+<a href="https://x.com/juansbiz">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-x-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-x-light-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-x-dark.svg">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-x-light.svg" alt="X" width="100" height="20" align="left">
+</picture>
+</a>
+<img src="data:null;," width="100%" height="0" align="left" alt="">
+<a href="https://linkedin.com/in/juansbiz">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-linkedin-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-linkedin-light-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-linkedin-dark.svg">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-linkedin-light.svg" alt="LinkedIn" width="100" height="20" align="left">
+</picture>
+</a>
+<img src="data:null;," width="100%" height="0" align="left" alt="">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/hero-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/hero-light-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/hero-dark.svg">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/hero-light.svg" alt="I'm Juan, an engineer in Tampa. I'm building Axolop, an ecommerce suite whose code stays yours. Rust, TypeScript, Go and Postgres." width="100%" height="372" align="left">
+</picture>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/graph-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/graph-light-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/graph-dark.svg">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/graph-light.svg" alt="My GitHub contributions in the last year. One dot is one day." width="100%" height="136" align="left">
+</picture>
 
-Founder of **[Axolop](https://axolop.com)** — building the first self-hostable ecommerce suite designed for operators and agentic harnesses.
+<br clear="all">
 
-My mission is straightforward: make ecommerce and creator infrastructure open, inspectable, self-hostable, and owned by the brands and builders using it.
-
-## Where I Build
-
-GitHub is the canonical home for my active repositories and open-source contributions.
-
-## How I Work
-
-I use agentic harnesses heavily during development, but I never outsource responsibility. I review diffs, verify evidence, run the checks, and take ownership of everything that ships.
-
-## Contributing
-
-Read my **[contribution policy](CONTRIBUTING.md)** before opening an issue or pull request on any public repository I maintain:
-
-- Open issues and pull requests directly on GitHub.
-- Keep pull requests small, tested, and free of secrets or private environment values.
-- Report security vulnerabilities privately using each repository's `SECURITY.md`.
-
-## Links
-
-[Axolop](https://axolop.com) · [LinkedIn](https://linkedin.com/in/juansbiz) · [X](https://x.com/juansbiz)
-
-Axolop is a DBA of HIFICOPY LLC.
+<sub>Axolop is a DBA of HIFICOPY LLC. <a href="CONTRIBUTING.md">Contributing</a> · <a href="ABOUT.md">How this page works</a></sub>

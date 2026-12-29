@@ -1,0 +1,33 @@
+# How the README works
+
+The moving picture on [my profile](https://github.com/juansbiz) is a dither shader written in plain SVG. There is no GIF, no JavaScript and no server.
+
+## The shader
+
+GitHub shows SVG files as images, so scripts, fonts and links to other files don't work in them. CSS animations and SVG filters do, and they are enough:
+
+1. The scene is painted in two channels. **Red** is light: folds of a gradient that slide under still noise, which makes them flow. **Green** is a small tile repeated over the scene that says how much light each spot of a dot needs before it turns on.
+2. A color matrix compares them, `alpha = gain * (red - spread * green - at)`, so each dot grows with the light that falls on it.
+3. That happens once per tone and the results are stacked: olive, yellow and pale yellow on dark, ink, yellow and pale yellow on white.
+
+The browser calculates every frame, so the dots stay sharp at any size. See [`src/dither.ts`](src/dither.ts).
+
+## The graph
+
+One dot is one day of the last year, and a bigger dot is a day with more contributions. The scale is logarithmic. It goes through the same shader, which is why light can run across it. A [GitHub Action](.github/workflows/readme.yml) asks GitHub for the numbers twice a day and puts the new pictures on the [`output`](https://github.com/juansbiz/juansbiz/tree/output) branch, so `main` keeps a readable history.
+
+## The rest
+
+- **Layout:** the pictures are as wide as the column and rearrange themselves with media queries.
+- **Dark, light, reduced motion:** the `<picture>` elements in the README choose the file.
+- **Type:** [Geist](https://github.com/vercel/geist-font) (OFL), baked into outlines with its kerning by [`tools/bake_geist.py`](tools/bake_geist.py).
+- **Dependencies:** none to draw it. Node runs the TypeScript as it is.
+
+```bash
+GITHUB_TOKEN=... node src/build.ts   # fetch the numbers, draw everything into dist/
+node src/build.ts                    # draw again with the last numbers
+node src/readme.ts                   # write README.md
+node --test                          # test/
+```
+
+The idea of a small website inside a README, and the menu at the top, come from [Terkel](https://github.com/terkelg/terkelg).

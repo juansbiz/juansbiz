@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { render } from '../src/build.ts';
+import { type Contributions, parse } from '../src/contributions.ts';
+import { readme } from '../src/readme.ts';
+import { dayLight } from '../src/sections.ts';
+import { measure, outline, wrap } from '../src/type.ts';
+
+/** 53 weeks, starting on a Sunday, with one busy day. */
+const year: Contributions = {
+  total: 1234,
+  days: Array.from({ length: 53 * 7 }, (_, i) => ({
+    date: new Date(Date.UTC(2026, 0, 4 + i)).toISOString().slice(0, 10),
+    count: i === 200 ? 1000 : i % 3
+  }))
+};
+const files = render(year);
+
+test('README.md is what src/readme.ts writes', async () => {
+  assert.equal(await readFile('README.md', 'utf8'), readme());
+});
+
+test('every picture the README asks for is drawn', () => {
+  const asked = [...readme().matchAll(/output\/([\w-]+\.svg)/g)].map((match) => match[1]);
+  assert.ok(asked.length > 0);
+  for (const name of asked) assert.ok(files.has(name), name);
+  assert.deepEqual(new Set(asked), new Set(files.keys()));
+});
+
+test('pictures load nothing and run nothing', () => {
+  for (const [name, body] of files) {
+    assert.doesNotMatch(body, /<script|<foreignObject|@import|\son\w+=|(?:href|src)="(?!#)|url\((?!#)/, name);
+  }
+});
+
+test('every reference inside a picture has a target', () => {
+  for (const [name, body] of files) {
+    const ids = new Set([...body.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]));
+    for (const [, target] of body.matchAll(/(?:url\(#|href="#)([\w-]+)/g)) assert.ok(ids.has(target), `${name}: #${target}`);
+  }
+});
+
+test('a still picture has no animation left', () => {
+  for (const [name, body] of files) {
+    assert.equal(body.includes('animation:none!important'), name.endsWith('-still.svg'), name);
+  }
+});
+
+test('more contributions give more light, and none gives the least', () => {
+  const light = [0, 1, 5, 50, 1000].map((count) => dayLight(count, 1000));
+  assert.deepEqual(light, [...light].sort((a, b) => a - b));
+  assert.equal(new Set(light).size, light.length);
+  assert.equal(light.at(-1), 1);
+  assert.ok(Number.isFinite(dayLight(0, 0)));
+});
+
+test('a year without contributions can be drawn', () => {
+  const quiet = render({ total: 0, days: year.days.map(({ date }) => ({ date, count: 0 })) });
+  for (const body of quiet.values()) assert.doesNotMatch(body, /NaN|undefined|Infinity/);
+});
+
+test('an answer without a calendar is an error, not an empty graph', () => {
+  assert.throws(() => parse({ data: { user: null } }), /without a contribution calendar/);
+  assert.throws(() => parse({ errors: [{ message: 'Bad credentials' }] }), /Bad credentials/);
+});
+
+test('letters are kerned, wrapped and known', () => {
+  const style = { size: 100 };
+  assert.ok(measure('Ta', style) < measure('T', style) + measure('a', style));
+  assert.deepEqual(wrap('one two three', measure('one two', style), style), ['one two', 'three']);
+  assert.throws(() => outline('é', 0, 0, style), /isn't in geist\.json/);
+});
