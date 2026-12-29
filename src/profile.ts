@@ -2,7 +2,7 @@
 export const profile = {
   login: 'juansbiz',
   lead: "I'm Juan, a product engineer in Tampa.",
-  rest: "I'm building Axolop: your store, ad tracking and email marketing in one app. AI agents write most of the code. I decide what gets built, how it looks and what ships.",
+  rest: "My app is Axolop: your store, ad tracking and email marketing in one place. AI agents write most of the code. I decide what gets built, how it looks and what ships.",
   links: [
     { id: 'axolop', label: 'Axolop', url: 'https://axolop.com' },
     { id: 'x', label: 'X', url: 'https://x.com/juansbiz' },

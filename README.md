@@ -18,7 +18,7 @@
 </a>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/hero-dark.svg">
-  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/hero-light.svg" alt="I'm Juan, a product engineer in Tampa. I'm building Axolop: your store, ad tracking and email marketing in one app. AI agents write most of the code. I decide what gets built, how it looks and what ships." width="100%" height="372" align="left">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/hero-light.svg" alt="I'm Juan, a product engineer in Tampa. My app is Axolop: your store, ad tracking and email marketing in one place. AI agents write most of the code. I decide what gets built, how it looks and what ships." width="100%" height="372" align="left">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/graph-dark.svg">
