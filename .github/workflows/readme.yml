@@ -39,7 +39,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/animated-readme')
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: draw
     # Never stopped halfway: the next one waits.
     concurrency:
