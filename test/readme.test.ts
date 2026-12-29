@@ -4,7 +4,8 @@ import { test } from 'node:test';
 import { render } from '../src/build.ts';
 import { type Contributions, parse } from '../src/contributions.ts';
 import { readme } from '../src/readme.ts';
-import { dayRadius } from '../src/sections.ts';
+import { profile } from '../src/profile.ts';
+import { dayRadius, linkWidth } from '../src/sections.ts';
 import { measure, outline, wrap } from '../src/type.ts';
 
 /** 53 weeks, starting on a Sunday, with one busy day. */
@@ -67,6 +68,10 @@ test('a year without contributions can be drawn', () => {
 test('an answer without a calendar is an error, not an empty graph', () => {
   assert.throws(() => parse({ data: { user: null } }), /without a contribution calendar/);
   assert.throws(() => parse({ errors: [{ message: 'Bad credentials' }] }), /Bad credentials/);
+});
+
+test('the links fit in one row on a phone', () => {
+  assert.ok(profile.links.reduce((sum, { label }) => sum + linkWidth(label), 0) <= 308);
 });
 
 test('letters are kerned, wrapped and known', () => {

@@ -29,7 +29,7 @@ const LINK: TextStyle = { size: 14, weight: 500, tracking: -0.012 };
 const arrowAt = (label: string) => Math.ceil(measure(label, LINK)) + 5;
 
 /** Links stand in one row, so each picture brings the space to the next one. */
-export const linkWidth = (label: string) => arrowAt(label) + STEP * ARROW.length + 20;
+export const linkWidth = (label: string) => arrowAt(label) + STEP * ARROW.length + 12;
 
 export function link(theme: Theme, label: string, index: number) {
   const step = STEP;
