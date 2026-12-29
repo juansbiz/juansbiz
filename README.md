@@ -1,25 +1,25 @@
 <a href="https://juansbiz.github.io">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-portfolio-dark.svg">
-  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-portfolio-light.svg" alt="Portfolio" width="84" height="32" align="left">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-portfolio-light.svg" alt="Portfolio" width="70" height="32" align="left">
 </picture>
 </a>
 <a href="https://axolop.com">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-axolop-dark.svg">
-  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-axolop-light.svg" alt="Axolop" width="75" height="32" align="left">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-axolop-light.svg" alt="Axolop" width="61" height="32" align="left">
 </picture>
 </a>
 <a href="https://x.com/juansbiz">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-x-dark.svg">
-  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-x-light.svg" alt="X" width="39" height="32" align="left">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-x-light.svg" alt="X" width="25" height="32" align="left">
 </picture>
 </a>
 <a href="https://linkedin.com/in/juansbiz">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-linkedin-dark.svg">
-  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-linkedin-light.svg" alt="LinkedIn" width="85" height="32" align="left">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-linkedin-light.svg" alt="LinkedIn" width="71" height="32" align="left">
 </picture>
 </a>
 <picture>
