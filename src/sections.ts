@@ -7,11 +7,11 @@ import { measure, outline, type TextStyle, wrap } from './type.ts';
 /** README columns are 846, 666, 530 and 308 px wide at 1440, 1100, 900 and 390. */
 const BESIDE = 640; // from here on the sentence stands beside the liquid, below that under it
 
-export const HEIGHT = { link: 20, hero: 372, graph: 136 };
+export const HEIGHT = { link: 32, hero: 372, graph: 136 };
 
 /** Everything is drawn so that it is complete without its animations. */
 const CALM =
-  '@media (prefers-reduced-motion:reduce){*{animation:none!important}.silk{opacity:.4}.moving{display:none}.still{display:inline}}';
+  '@media (prefers-reduced-motion:reduce){*{animation:none!important}.moving{display:none}.still{display:inline}}';
 
 const svg = (width: string | number, height: number, style: string, body: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" fill="none"><style>.still{display:none}@keyframes show{from{opacity:0}}${style}${CALM}</style>${body}</svg>`
@@ -46,8 +46,8 @@ export function link(theme: Theme, label: string, index: number) {
     .fly{animation:fly 12s ${(4 + index * 0.3).toFixed(2)}s infinite}
     @keyframes fly{0%{transform:none;animation-timing-function:steps(6)}5%,100%{transform:translate(${size + step}px,${-size - step}px)}}`;
   return svg(linkWidth(label), HEIGHT.link, style, `
-    <g class="in"><path fill="${theme.text}" d="${outline(label, 0, 14.5, LINK)}"/>
-    <svg x="${x}" y="4" width="${size}" height="${size}"><g class="fly" fill="${theme.accent}">${dots(0)}${dots(size + step)}</g></svg></g>`);
+    <g class="in"><path fill="${theme.text}" d="${outline(label, 0, 20.5, LINK)}"/>
+    <svg x="${x}" y="10" width="${size}" height="${size}"><g class="fly" fill="${theme.accent}">${dots(0)}${dots(size + step)}</g></svg></g>`);
 }
 
 // The liquid, the mark and the sentence
@@ -71,7 +71,8 @@ const folds = `
   <radialGradient id="corner" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(190 304) scale(276 246)">
     <stop offset=".84"/><stop offset="1" stop-opacity="0"/>
   </radialGradient>
-  <linearGradient id="floor" gradientUnits="userSpaceOnUse" x2="0" y1="184" y2="214"><stop stop-opacity="0"/><stop offset="1"/></linearGradient>
+  <linearGradient id="floor-s" gradientUnits="userSpaceOnUse" x2="0" y1="198" y2="222"><stop stop-opacity="0"/><stop offset="1"/></linearGradient>
+  <linearGradient id="floor-m" gradientUnits="userSpaceOnUse" x2="0" y1="242" y2="266"><stop stop-opacity="0"/><stop offset="1"/></linearGradient>
   <linearGradient id="left"><stop/><stop offset="1" stop-opacity="0"/></linearGradient>
   <linearGradient id="right"><stop stop-opacity="0"/><stop offset="1"/></linearGradient>
   <linearGradient id="top" x2="0" y2="1"><stop/><stop offset="1" stop-opacity="0"/></linearGradient>
@@ -120,8 +121,8 @@ export function hero(theme: Theme, lead: string, rest: string) {
     .flow{animation:flow 16s linear infinite}
     @keyframes flow{to{transform:translate(-380px,-120px)}}
     .rise{animation:show 1.6s cubic-bezier(.3,.1,.3,1) .1s both}
-    .silk{animation:calm 18s linear infinite}
-    @keyframes calm{0%,7%{opacity:1}20%,72%{opacity:.4}84%,to{opacity:1}}
+    .silk{opacity:${theme.rest};animation:calm 18s linear infinite}
+    @keyframes calm{0%,7%{opacity:1}20%,72%{opacity:${theme.rest}}84%,to{opacity:1}}
     .mark{animation:gather 18s linear infinite}
     @keyframes gather{0%,7%{opacity:0}16%,74%{opacity:1}83%,to{opacity:0}}
     .crisp{animation:crisp 18s linear infinite}
@@ -129,8 +130,8 @@ export function hero(theme: Theme, lead: string, rest: string) {
     .stage{transform:translate(-22px,-28px) scale(.8)}
     .words path{animation:show .5s ease-out both}
     .m,.l,.xl{display:none}
-    @media (min-width:480px){.s{display:none}.m{display:inline}}
-    @media (min-width:${BESIDE}px){.stage{transform:translateX(-30px)}.under,.m{display:none}.l{display:inline}}
+    @media (min-width:480px){.stage{transform:translate(66px,-12px) scale(.9)}.s{display:none}.m{display:inline}}
+    @media (min-width:${BESIDE}px){.stage{transform:translateX(-30px)}.m{display:none}.l{display:inline}}
     @media (min-width:760px){.stage{transform:none}.words .l{display:none}.xl{display:inline}}`;
   const tile = 'translate(112 62)';
   const field = `
@@ -142,7 +143,8 @@ export function hero(theme: Theme, lead: string, rest: string) {
         <g class="moving"><g transform="${tile}"><g class="mark"><g filter="url(#gather)"><use href="#tile"/></g></g></g></g>
         <g class="still"><use href="#tile" transform="${tile}"/></g>
       </g>
-      <rect class="under" x="-6" y="-6" width="110%" height="110%" fill="url(#floor)"/>
+      <rect class="s" x="-6" y="-6" width="110%" height="110%" fill="url(#floor-s)"/>
+      <rect class="m" x="-6" y="-6" width="110%" height="110%" fill="url(#floor-m)"/>
     </g>`;
   const bottom = HEIGHT.hero - 14;
   return svg('100%', HEIGHT.hero, style, `
@@ -195,7 +197,7 @@ export function graph(theme: Theme, { days }: Contributions) {
     .wave{animation:wave 9s linear 3s infinite both}
     @keyframes wave{from{transform:translateX(-1100px)}55%,to{transform:translateX(260px)}}
     ${months.map(({ at }, i) => `@media (max-width:${-at}px){.m${i}{display:none}}`).join('')}`;
-  const { fill, rim, empty } = theme.day;
+  const { fill, rim, empty, lit } = theme.day;
   return svg('100%', HEIGHT.graph, style, `
     <defs>
       <linearGradient id="in" gradientUnits="userSpaceOnUse" x2="22"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
@@ -208,6 +210,6 @@ export function graph(theme: Theme, { days }: Contributions) {
     <g mask="url(#fade)"><svg x="100%" overflow="visible"><g mask="url(#opening)">
       <path fill="${empty}" d="${dots(false, 0)}"/>
       <path fill="${fill}" stroke="${rim}" stroke-width="1.5" d="${dots(true, 0)}"/>
-      <g class="moving" mask="url(#light)"><path fill="${rim}" d="${dots(false, 0.5)}"/><path fill="${fill}" stroke="${rim}" stroke-width="1.5" d="${dots(true, 0.9)}"/></g>
+      <g class="moving" mask="url(#light)"><path fill="${lit}" d="${dots(false, 0.5)}"/><path fill="${fill}" stroke="${rim}" stroke-width="1.5" d="${dots(true, 0.9)}"/></g>
     </g><g class="in" fill="${theme.quiet}">${months.map(({ name, at }, i) => `<path class="m${i}" d="${outline(name, at, 7 * DAY + 16, { size: 11 })}"/>`).join('')}</g></svg></g>`);
 }
