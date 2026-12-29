@@ -71,7 +71,7 @@ test('an answer without a calendar is an error, not an empty graph', () => {
 });
 
 test('the links fit in one row on a phone', () => {
-  assert.ok(profile.links.reduce((sum, { label }) => sum + linkWidth(label), 0) <= 308);
+  assert.ok(profile.links.reduce((sum, { label }) => sum + linkWidth(label) + 20, 0) <= 308);
 });
 
 test('letters are kerned, wrapped and known', () => {

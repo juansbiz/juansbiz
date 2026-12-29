@@ -26,10 +26,10 @@ const ARROW = ['.####', '...##', '..#.#', '.#..#', '#....'];
 const STEP = 2.4;
 const LINK: TextStyle = { size: 14, weight: 500, tracking: -0.012 };
 
-const arrowAt = (label: string) => Math.ceil(measure(label, LINK)) + 5;
+const arrowAt = (label: string) => Math.ceil(measure(label, LINK)) + 3;
 
-/** Links stand in one row, so each picture brings the space to the next one. */
-export const linkWidth = (label: string) => arrowAt(label) + STEP * ARROW.length + 12;
+/** Links stand in one row. GitHub puts 20 px after each of them. */
+export const linkWidth = (label: string) => arrowAt(label) + STEP * ARROW.length;
 
 export function link(theme: Theme, label: string, index: number) {
   const step = STEP;
