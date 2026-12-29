@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { render } from '../src/build.ts';
 import { type Contributions, parse } from '../src/contributions.ts';
 import { readme } from '../src/readme.ts';
-import { dayLight } from '../src/sections.ts';
+import { dayRadius } from '../src/sections.ts';
 import { measure, outline, wrap } from '../src/type.ts';
 
 /** 53 weeks, starting on a Sunday, with one busy day. */
@@ -47,12 +47,12 @@ test('a still picture has no animation left', () => {
   }
 });
 
-test('more contributions give more light, and none gives the least', () => {
-  const light = [0, 1, 5, 50, 1000].map((count) => dayLight(count, 1000));
-  assert.deepEqual(light, [...light].sort((a, b) => a - b));
-  assert.equal(new Set(light).size, light.length);
-  assert.equal(light.at(-1), 1);
-  assert.ok(Number.isFinite(dayLight(0, 0)));
+test('more contributions give a bigger dot, none the smallest, and no dot leaves its cell', () => {
+  const radii = [0, 1, 5, 50, 1000].map((count) => dayRadius(count, 1000));
+  assert.deepEqual(radii, [...radii].sort((a, b) => a - b));
+  assert.equal(new Set(radii).size, radii.length);
+  assert.ok(radii.every((radius) => radius > 0 && radius < 8));
+  assert.ok(Number.isFinite(dayRadius(0, 0)));
 });
 
 test('a year without contributions can be drawn', () => {

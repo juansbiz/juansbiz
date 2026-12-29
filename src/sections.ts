@@ -118,10 +118,11 @@ const mark = `
   <filter id="gather" filterUnits="userSpaceOnUse" x="-90" y="-90" width="${TILE + 180}" height="${TILE + 180}" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency=".009" numOctaves="1" seed="4" result="noise"/>
     <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G">
-      <animate attributeName="scale" dur="18s" repeatCount="indefinite" calcMode="spline" values="300;300;0;0;300;300" keyTimes="0;.17;.31;.54;.68;1" keySplines="0 0 1 1;.16 1 .3 1;0 0 1 1;.6 0 .8 .4;0 0 1 1"/>
+      <animate attributeName="scale" dur="18s" repeatCount="indefinite" calcMode="spline" values="170;170;0;0;170;170" keyTimes="0;.17;.31;.54;.68;1" keySplines="0 0 1 1;.16 1 .3 1;0 0 1 1;.6 0 .8 .4;0 0 1 1"/>
     </feDisplacementMap>
   </filter>
-  <g id="tile"><rect width="${TILE}" height="${TILE}" rx="${TILE * 0.2237}" fill="url(#gloss)"/><path transform="translate(${TILE * 0.04} ${TILE * 0.04}) scale(${(TILE * 0.92) / 100})" fill="${INK}" fill-rule="evenodd" d="${MARK}"/></g>`;
+  <path id="a" transform="translate(${TILE * 0.04} ${TILE * 0.04}) scale(${(TILE * 0.92) / 100})" fill-rule="evenodd" d="${MARK}"/>
+  <g id="tile"><rect width="${TILE}" height="${TILE}" rx="${TILE * 0.2237}" fill="url(#gloss)"/><use href="#a" fill="${INK}"/></g>`;
 
 /** Words fade in one after the other. The first sentence is bright, the rest quiet. */
 function sentence(theme: Theme, lead: string, rest: string, width: number, style: TextStyle, leading: number) {
@@ -157,6 +158,8 @@ export function hero(theme: Theme, lead: string, rest: string) {
     @keyframes calm{0%,17%{opacity:1}30%,54%{opacity:.4}68%,to{opacity:1}}
     .mark{animation:gather 18s linear infinite}
     @keyframes gather{0%,17%{opacity:0}27%,56%{opacity:1}67%,to{opacity:0}}
+    .crisp{animation:crisp 18s linear infinite}
+    @keyframes crisp{0%,31%{opacity:0}32%,53%{opacity:1}54%,to{opacity:0}}
     .stage{transform:translate(-26px,-30px) scale(.86)}
     .words path{animation:show .8s ease-out both}
     .m,.l{display:none}
@@ -167,17 +170,18 @@ export function hero(theme: Theme, lead: string, rest: string) {
   const field = `
     <g class="rise">
       <g class="stage"><g class="silk"><g mask="url(#body)"><g filter="url(#bend)"><rect class="flow" x="-400" y="-400" width="1700" height="1400" fill="url(#folds)"/></g></g></g></g>
-      <rect class="under" width="100%" height="100%" fill="url(#floor)"/>
       <svg class="l" x="50%" overflow="visible"><path fill="url(#corner)" d="M-120 100h700v300h-700z"/></svg>
       <g class="stage">
         <g class="moving"><g transform="${tile}"><g class="mark"><g filter="url(#gather)"><use href="#tile"/></g></g></g></g>
         <g class="still"><use href="#tile" transform="${tile}"/></g>
       </g>
+      <rect class="under" x="-6" y="-6" width="110%" height="110%" fill="url(#floor)"/>
     </g>`;
   const bottom = HEIGHT.hero - 14;
   return svg('100%', HEIGHT.hero, style, `
     <defs>${ditherDefs(dots)}${folds}${mark}</defs>
     ${dithered('dots', field)}
+    <g class="stage"><g transform="${tile}"><use class="crisp" href="#a" fill="#050505"/></g></g>
     <g class="words">
       <svg class="s" y="${bottom}" overflow="visible">${sentence(theme, lead, rest, 300, small, 25)}</svg>
       <svg class="m" y="${bottom}" overflow="visible">${sentence(theme, lead, rest, 430, small, 25)}</svg>
@@ -190,37 +194,46 @@ export function hero(theme: Theme, lead: string, rest: string) {
 const DAY = 16;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-/** How much light a day gets. Logarithmic, so that a day with 5 can be seen beside one with 500. */
-export const dayLight = (count: number, most: number) =>
-  count === 0 ? 0.12 : 0.3 + (0.7 * Math.log1p(count)) / Math.log1p(Math.max(most, 1));
+/** The radius of a day. Logarithmic, so that a day with 5 can be seen beside one with 500. */
+export const dayRadius = (count: number, most: number) =>
+  count === 0 ? 0.9 : 1.8 + (4.7 * Math.log1p(count)) / Math.log1p(Math.max(most, 1));
+
+const circle = (x: number, y: number, r: number) =>
+  `M${(x - r).toFixed(1)} ${y}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0z`;
 
 export function graph(theme: Theme, { days }: Contributions) {
   const most = Math.max(...days.map((day) => day.count));
-  const weeks = Math.ceil(days.length / 7);
-  const width = weeks * DAY;
   // Drawn from the right edge, so that a narrow page shows the latest weeks.
-  const x = (index: number) => Math.floor(index / 7) * DAY - width;
-  const cells = days
-    .map((day, i) => `<path fill="${light(dayLight(day.count, most))}" d="M${x(i)} ${(i % 7) * DAY}h${DAY}v${DAY}h-${DAY}z"/>`)
-    .join('');
+  const left = -Math.ceil(days.length / 7) * DAY;
+  const x = (index: number) => left + Math.floor(index / 7) * DAY;
+  const dots = (busy: boolean, grow: number) =>
+    days
+      .map(({ count }, i) =>
+        count > 0 === busy ? circle(x(i) + DAY / 2, (i % 7) * DAY + DAY / 2, dayRadius(count, most) + grow) : ''
+      )
+      .join('');
   const months = days.flatMap((day, i) => {
     const [, month, date] = day.date.split('-').map(Number);
-    return date <= 7 && i % 7 === 0 && x(i) < -30 ? outline(MONTHS[month - 1], x(i) + 2, 7 * DAY + 16, { size: 11 }) : [];
+    return date <= 7 && i % 7 === 0 && x(i) < -30 ? { name: MONTHS[month - 1], at: x(i) + 2 } : [];
   });
-  const dots: Dither = { id: 'days', pitch: DAY, tones: theme.days, spread: 1.55, gain: 9 };
   const style = `
-    .rise{animation:show 2.2s cubic-bezier(.3,.1,.3,1) 1s both}
-    .wave{animation:wave 9s linear 2.6s infinite}
+    .in{animation:show 1s ease-out 2s both}
+    .open{animation:open 1.8s cubic-bezier(.3,.1,.3,1) 1s both}
+    @keyframes open{from{transform:translateX(-1300px)}}
+    .wave{animation:wave 9s linear 3s infinite both}
     @keyframes wave{from{transform:translateX(-1100px)}55%,to{transform:translateX(260px)}}
-    .in{animation:show 1s ease-out 2s both}`;
+    ${months.map(({ at }, i) => `@media (max-width:${-at}px){.m${i}{display:none}}`).join('')}`;
+  const { fill, rim, empty } = theme.day;
   return svg('100%', HEIGHT.graph, style, `
-    <defs>${ditherDefs(dots)}
-      <linearGradient id="crest"><stop stop-color="#f00" stop-opacity="0"/><stop offset=".6" stop-color="#f00" stop-opacity=".2"/><stop offset="1" stop-color="#f00" stop-opacity="0"/></linearGradient>
-      <clipPath id="week"><rect x="-${width}" width="${width}" height="${7 * DAY}"/></clipPath>
+    <defs>
+      <linearGradient id="soft"><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="crest"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="opening" maskUnits="userSpaceOnUse" x="-1300" y="0" width="1300" height="${7 * DAY}"><path class="open" fill="url(#soft)" d="M-1300 0h1560v${7 * DAY}h-1560z"/></mask>
+      <mask id="light" maskUnits="userSpaceOnUse" x="-1300" y="0" width="1300" height="${7 * DAY}"><path class="wave" fill="url(#crest)" d="M0 0h260l-60 ${7 * DAY}h-260z"/></mask>
     </defs>
-    <svg x="100%" overflow="visible"><g filter="url(#days)">
-      <rect x="-${width}" width="${width}" height="${7 * DAY}" fill="#000"/>
-      <g class="rise">${cells}<g clip-path="url(#week)"><path class="wave" fill="url(#crest)" d="M0 0h260l-60 ${7 * DAY}h-260z"/></g></g>
-      <rect x="-${width}" width="${width}" height="${7 * DAY}" fill="url(#days-tile)" style="mix-blend-mode:screen"/>
-    </g><path class="in" fill="${theme.quiet}" d="${months.join('')}"/></svg>`);
+    <svg x="100%" overflow="visible"><g mask="url(#opening)">
+      <path fill="${empty}" d="${dots(false, 0)}"/>
+      <path fill="${fill}" stroke="${rim}" stroke-width="1.5" d="${dots(true, 0)}"/>
+      <g class="moving" mask="url(#light)"><path fill="${rim}" d="${dots(false, 0.5)}"/><path fill="${fill}" stroke="${rim}" stroke-width="1.5" d="${dots(true, 0.9)}"/></g>
+    </g><g class="in" fill="${theme.quiet}">${months.map(({ name, at }, i) => `<path class="m${i}" d="${outline(name, at, 7 * DAY + 16, { size: 11 })}"/>`).join('')}</g></svg>`);
 }

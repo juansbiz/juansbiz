@@ -8,7 +8,8 @@ export interface Theme {
   /** Small marks: yellow on dark, ink on white, where yellow can't be read. */
   accent: string;
   liquid: Tone[];
-  days: Tone[];
+  /** A day with contributions, its rim, and a day without. */
+  day: { fill: string; rim: string; empty: string };
 }
 
 const YELLOW = '#f2ff00';
@@ -24,10 +25,7 @@ export const themes: Record<ThemeName, Theme> = {
       { color: YELLOW, at: 0.26 },
       { color: PALE, at: 0.74 }
     ],
-    days: [
-      { color: '#7d8300', at: 0.02 },
-      { color: YELLOW, at: 0.2 }
-    ]
+    day: { fill: YELLOW, rim: '#6b7000', empty: '#3d4148' }
   },
   light: {
     text: '#1f2328',
@@ -38,9 +36,6 @@ export const themes: Record<ThemeName, Theme> = {
       { color: YELLOW, at: 0.32 },
       { color: PALE, at: 0.8 }
     ],
-    days: [
-      { color: '#101010', at: 0.02 },
-      { color: YELLOW, at: 0.24 }
-    ]
+    day: { fill: YELLOW, rim: '#101010', empty: '#b4bbc3' }
   }
 };

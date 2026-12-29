@@ -10,11 +10,11 @@ GitHub shows SVG files as images, so scripts, fonts and links to other files don
 2. A color matrix compares them, `alpha = gain * (red - spread * green - at)`, so each dot grows with the light that falls on it.
 3. That happens once per tone and the results are stacked: olive, yellow and pale yellow on dark, ink, yellow and pale yellow on white.
 
-The browser calculates every frame, so the dots stay sharp at any size. See [`src/dither.ts`](src/dither.ts).
+The browser calculates every frame. Safari draws filters at one dot per pixel, so the logo gets a plain vector on top while it stands still. See [`src/dither.ts`](src/dither.ts).
 
 ## The graph
 
-One dot is one day of the last year, and a bigger dot is a day with more contributions. The scale is logarithmic. It goes through the same shader, which is why light can run across it. A [GitHub Action](.github/workflows/readme.yml) asks GitHub for the numbers twice a day and puts the new pictures on the [`output`](https://github.com/juansbiz/juansbiz/tree/output) branch, so `main` keeps a readable history.
+One dot is one day of the last year, and a bigger dot is a day with more contributions. The scale is logarithmic, so a day with 5 can be seen beside one with 500. A [GitHub Action](.github/workflows/readme.yml) asks GitHub for the numbers twice a day and puts the new pictures on the [`output`](https://github.com/juansbiz/juansbiz/tree/output) branch, so `main` keeps a readable history.
 
 ## The rest
 

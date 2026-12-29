@@ -46,7 +46,8 @@ export function ditherDefs({ id, pitch, tones, spread, gain }: Dither) {
 
 /** Draws `field` (red on black) as dots. */
 export const dithered = (id: string, field: string) =>
-  `<g filter="url(#${id})"><rect width="100%" height="100%" fill="#000"/>${field}<rect width="100%" height="100%" fill="url(#${id}-tile)" style="mix-blend-mode:screen"/></g>`;
+  // The two layers reach past the picture, or Safari leaves a hairline where its width isn't a whole pixel.
+  `<g filter="url(#${id})"><rect x="-6" y="-6" width="110%" height="110%" fill="#000"/>${field}<rect x="-6" y="-6" width="110%" height="110%" fill="url(#${id}-tile)" style="mix-blend-mode:screen"/></g>`;
 
 export const INK = '#00f';
 
