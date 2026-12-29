@@ -11,12 +11,11 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: readme-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   draw:
+    concurrency:
+      group: draw-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -36,31 +35,36 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pictures
-          path: dist
+          path: dist/*.svg
           if-no-files-found: error
 
   publish:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/animated-readme')
     needs: draw
+    # Never stopped halfway: the next one waits.
+    concurrency:
+      group: publish
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: output
+          path: output
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: pictures
-          path: dist
-      - name: Put the pictures on the output branch
+          path: pictures
+      - name: Commit the pictures if they changed
+        working-directory: output
         run: |
-          git clone --quiet --depth 1 --branch output "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" published
-          cd published
-          git rm --quiet -r .
-          cp ../dist/* .
+          git rm --quiet -r --ignore-unmatch .
+          cp ../pictures/* .
           git add .
           if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit --quiet --message "README pictures, $(date -u +%F)"
           git push --quiet origin output
-        env:
-          GITHUB_TOKEN: ${{ github.token }}

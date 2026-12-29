@@ -1,8 +1,8 @@
 # How the README works
 
-The moving picture on [my profile](https://github.com/juansbiz) is a dither shader written in plain SVG. There is no GIF, no JavaScript and no server.
+The moving picture on [my profile](https://github.com/juansbiz) is a dither effect made with SVG filters. No GIF, no JavaScript in the page, no server. GitHub Actions draws it again twice a day.
 
-## The shader
+## The dither
 
 GitHub shows SVG files as images, so scripts, fonts and links to other files don't work in them. CSS animations and SVG filters do, and they are enough:
 
@@ -19,9 +19,9 @@ One dot is one day of the last year, and a bigger dot is a day with more contrib
 ## The rest
 
 - **Layout:** the pictures are as wide as the column and rearrange themselves with media queries.
-- **Dark, light, reduced motion:** the `<picture>` elements in the README choose the file.
+- **Dark and light:** the `<picture>` elements in the README choose the file. If your system asks for less motion, the pictures stand still.
 - **Type:** [Geist](https://github.com/vercel/geist-font) (OFL), baked into outlines with its kerning by [`tools/bake_geist.py`](tools/bake_geist.py).
-- **Dependencies:** none to draw it. Node runs the TypeScript as it is.
+- **Dependencies:** no npm packages at runtime. Node runs the TypeScript as it is; TypeScript itself is only there to check the types.
 
 ```bash
 GITHUB_TOKEN=... node src/build.ts   # fetch the numbers, draw everything into dist/
@@ -30,4 +30,4 @@ node src/readme.ts                   # write README.md
 node --test                          # test/
 ```
 
-The idea of a small website inside a README, and the menu at the top, come from [Terkel](https://github.com/terkelg/terkelg).
+The idea of a small website inside a README, with a graph that moves, comes from [Terkel](https://github.com/terkelg/terkelg).

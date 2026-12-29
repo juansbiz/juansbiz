@@ -9,7 +9,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-CHARS = string.ascii_letters + string.digits + " .,'-/&"
+CHARS = string.ascii_letters + string.digits + " .,:;'-/&?!()"
 WEIGHTS = (400, 500)
 
 

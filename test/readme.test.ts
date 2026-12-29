@@ -41,9 +41,13 @@ test('every reference inside a picture has a target', () => {
   }
 });
 
-test('a still picture has no animation left', () => {
+test('reduced motion stops every animation', () => {
   for (const [name, body] of files) {
-    assert.equal(body.includes('animation:none!important'), name.endsWith('-still.svg'), name);
+    const [moving, still] = body.split('@media (prefers-reduced-motion:reduce)');
+    assert.match(moving, /animation:/, name);
+    assert.match(still ?? '', /^\{\*\{animation:none!important\}/, name);
+    // CSS can't stop <animate>, so whatever uses it has to be hidden as a whole.
+    if (body.includes('<animate')) assert.match(body, /class="moving".*filter="url\(#gather\)"/, name);
   }
 });
 
