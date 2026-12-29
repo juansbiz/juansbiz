@@ -1,3 +1,9 @@
+<a href="https://juansbiz.github.io">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-portfolio-dark.svg">
+  <img src="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-portfolio-light.svg" alt="Portfolio" width="92" height="32" align="left">
+</picture>
+</a>
 <a href="https://axolop.com">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juansbiz/juansbiz/output/link-axolop-dark.svg">
