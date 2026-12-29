@@ -106,7 +106,7 @@ const folds = `
     <stop offset=".34" stop-color="#fff"/><stop offset=".62" stop-color="#999"/><stop offset="1" stop-color="#000"/>
   </radialGradient>
   <radialGradient id="corner" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(150 306) scale(236 170)">
-    <stop offset=".66"/><stop offset="1" stop-opacity="0"/>
+    <stop offset=".84"/><stop offset="1" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="floor" gradientUnits="userSpaceOnUse" x2="0" y1="212" y2="256"><stop stop-opacity="0"/><stop offset="1"/></linearGradient>
   <mask id="body" maskUnits="userSpaceOnUse" x="-120" y="-80" width="700" height="500"><path fill="url(#edge)" d="M-120-80h700v500h-700z"/></mask>`;
