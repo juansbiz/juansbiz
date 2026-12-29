@@ -198,8 +198,12 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 export const dayRadius = (count: number, most: number) =>
   count === 0 ? 0.9 : 1.8 + (4.7 * Math.log1p(count)) / Math.log1p(Math.max(most, 1));
 
-const circle = (x: number, y: number, r: number) =>
-  `M${(x - r).toFixed(1)} ${y}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0z`;
+/** Two half circles. Radius and diameter come from the same rounded number, or the circle turns into an egg. */
+function circle(x: number, y: number, radius: number) {
+  const r = Number(radius.toFixed(1));
+  const d = (2 * r).toFixed(1);
+  return `M${(x - r).toFixed(1)} ${y}a${r} ${r} 0 1 0 ${d} 0a${r} ${r} 0 1 0 -${d} 0z`;
+}
 
 export function graph(theme: Theme, { days }: Contributions) {
   const most = Math.max(...days.map((day) => day.count));

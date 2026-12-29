@@ -35,7 +35,7 @@ export function ditherDefs({ id, pitch, tones, spread, gain }: Dither) {
     const alpha = `${gain} ${-(gain * spread).toFixed(2)} 0 0 ${-(gain * at).toFixed(2)}`;
     return `<feColorMatrix in="SourceGraphic" result="${id}${i}" values="0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} ${alpha}"/>`;
   });
-  compare.push(`<feColorMatrix in="SourceGraphic" result="${id}ink" values="0 0 0 0 .02 0 0 0 0 .02 0 0 0 0 .02 0 0 1 0 0"/>`);
+  compare.push(`<feColorMatrix in="SourceGraphic" result="${id}ink" values="0 0 0 0 .02 0 0 0 0 .02 0 0 0 0 .02 0 0 5 0 -1"/>`);
   const stack = [...tones.keys(), 'ink'].map((tone) => `<feMergeNode in="${id}${tone}"/>`);
   const half = pitch / 2;
   return `
