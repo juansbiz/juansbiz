@@ -32,8 +32,8 @@ export const themes: Record<ThemeName, Theme> = {
     quiet: '#59636e',
     accent: '#101010',
     liquid: [
-      { color: '#101010', at: 0.05 },
-      { color: YELLOW, at: 0.32 },
+      { color: '#101010', at: 0.12 },
+      { color: YELLOW, at: 0.2 },
       { color: PALE, at: 0.8 }
     ],
     day: { fill: YELLOW, rim: '#101010', empty: '#b4bbc3' }

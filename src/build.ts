@@ -1,19 +1,16 @@
-/** Writes every picture of the README to dist/: dark and light, each moving and at rest. */
+/** Writes every picture of the README to dist/: dark and light. */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { type Contributions, fetchContributions } from './contributions.ts';
 import { profile } from './profile.ts';
-import { atRest, graph, hero, link, top } from './sections.ts';
+import { graph, hero, link } from './sections.ts';
 import { themes } from './theme.ts';
 
 export function render(contributions: Contributions) {
   const files = new Map<string, string>();
-  const add = (name: string, picture: string) =>
-    files.set(`${name}.svg`, picture).set(`${name}-still.svg`, atRest(picture));
   for (const [name, theme] of Object.entries(themes)) {
-    add(`top-${name}`, top(theme, contributions));
-    profile.links.forEach(({ id, label }, i) => add(`link-${id}-${name}`, link(theme, label, i)));
-    add(`hero-${name}`, hero(theme, profile.lead, profile.rest));
-    add(`graph-${name}`, graph(theme, contributions));
+    profile.links.forEach(({ id, label }, i) => files.set(`link-${id}-${name}.svg`, link(theme, label, i)));
+    files.set(`hero-${name}.svg`, hero(theme, profile.lead, profile.rest));
+    files.set(`graph-${name}.svg`, graph(theme, contributions));
   }
   return files;
 }
