@@ -128,10 +128,10 @@ export function hero(theme: Theme, lead: string, rest: string) {
     @keyframes crisp{0%,20%{opacity:0}21%,71%{opacity:1}72%,to{opacity:0}}
     .stage{transform:translate(-22px,-28px) scale(.8)}
     .words path{animation:show .5s ease-out both}
-    .m,.l{display:none}
+    .m,.l,.xl{display:none}
     @media (min-width:480px){.s{display:none}.m{display:inline}}
     @media (min-width:${BESIDE}px){.stage{transform:translateX(-30px)}.under,.m{display:none}.l{display:inline}}
-    @media (min-width:760px){.stage{transform:none}}`;
+    @media (min-width:760px){.stage{transform:none}.words .l{display:none}.xl{display:inline}}`;
   const tile = 'translate(112 62)';
   const field = `
     <g class="rise">
@@ -153,6 +153,7 @@ export function hero(theme: Theme, lead: string, rest: string) {
       <svg class="s" y="${bottom}" overflow="visible">${sentence(theme, lead, rest, 300, small, 24)}</svg>
       <svg class="m" y="${bottom}" overflow="visible">${sentence(theme, lead, rest, 460, small, 24)}</svg>
       <svg class="l" x="50%" y="${bottom}" overflow="visible">${sentence(theme, lead, rest, 326, large, 27)}</svg>
+      <svg class="xl" x="50%" y="${bottom}" overflow="visible">${sentence(theme, lead, rest, 400, large, 27)}</svg>
     </g>`);
 }
 
@@ -198,7 +199,7 @@ export function graph(theme: Theme, { days }: Contributions) {
   return svg('100%', HEIGHT.graph, style, `
     <defs>
       <linearGradient id="in" gradientUnits="userSpaceOnUse" x2="22"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
-      <mask id="fade" maskUnits="userSpaceOnUse" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#in)"/></mask>
+      <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#in)"/></mask>
       <linearGradient id="soft"><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <linearGradient id="crest"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <mask id="opening" maskUnits="userSpaceOnUse" x="-1300" y="0" width="1300" height="${7 * DAY}"><path class="open" fill="url(#soft)" d="M-1300 0h1560v${7 * DAY}h-1560z"/></mask>
